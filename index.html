@@ -48,6 +48,7 @@ dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:m
 dialog::backdrop{background:#00151fa6}dialog h2{font-size:22px;margin:0 0 14px;overflow-wrap:anywhere}
 .de{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.ak{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ak .p{flex:1}
 .er{background:var(--woujf);color:var(--wouj);padding:10px 12px;border-radius:8px;margin:0 0 12px}.er:empty{display:none}
+.okipe{border:1px solid var(--liy);border-radius:8px;padding:10px 12px;margin:0 0 14px;font-size:15px}.okipe:empty{display:none}.okipe b{color:var(--wouj)}
 .pre{white-space:pre-wrap;overflow-wrap:anywhere}
 #mesaj{position:fixed;left:50%;translate:-50% 0;bottom:84px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;max-width:90vw}#mesaj:empty{display:none}
 .lg{max-width:380px;margin:0 auto;padding:12vh 16px}.lg h1{color:var(--aks);margin-bottom:22px}
@@ -75,6 +76,7 @@ const datL = d => { const x = new Date(d+'T12:00:00Z'); return `${JOU[x.getUTCDa
 const datK = d => d===jodi() ? 'Jodi a' : d===plis(jodi(),1) ? 'Demen' : d===plis(jodi(),-1) ? 'Yè' : datL(d);
 const le12 = t => { let [h,m] = t.split(':'); h=+h; return `${h%12||12}:${m} ${h<12?'am':'pm'}`; };
 const leHT = ts => le12(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ts)));
+const tranch = (a,b) => `${le12(a)} – ${le12(b)}`;
 const louvri = t => t.estati==='pou_fe'||t.estati==='an_kou';
 
 // ---------- Sèvè ----------
@@ -113,7 +115,7 @@ async function chaje() {
   mwen = manm.find(m => m.user_id===S.u.id && m.aktif);
   if (!mwen) return;
   [lis, rapo] = await Promise.all([
-    tab(`lis?or=(estati.in.(pou_fe,an_kou),dat_pou.gte.${depi},fini_a.gte.${depi})&order=priyorite,le_limit.nullslast,id&limit=1000`),
+    tab(`lis?or=(estati.in.(pou_fe,an_kou),dat_pou.gte.${depi},fini_a.gte.${depi})&order=priyorite,le_komanse.nullslast,le_limit.nullslast,id&limit=1000`),
     mwen.wol==='responsab' ? [] : tab('rapo?order=dat.desc,id.desc&limit=60')]);
 }
 async function aktyalize(silans) {
@@ -129,7 +131,7 @@ function liy(t, kaz) {
   const lèPase = louvri(t) && t.dat_pou===jodi() && t.le_limit && t.le_limit.slice(0,5) < new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
   const enf = [e(dep(t.depatman_id)),
     reta ? `<em class="r">An reta depi ${e(datK(t.dat_pou).toLowerCase())}</em>` : kaz ? '' : e(datK(t.dat_pou)),
-    t.le_limit && (lèPase ? `<em class="r">Te dwe fini ${le12(t.le_limit)}</em>` : 'anvan '+le12(t.le_limit)),
+    t.le_limit && (lèPase ? `<em class="r">Te dwe fini ${le12(t.le_limit)}</em>` : t.le_komanse ? tranch(t.le_komanse,t.le_limit) : 'anvan '+le12(t.le_limit)),
     t.kote && e(t.kote), !kaz && PRI[t.priyorite],
     t.estati==='an_kou' ? '<em class="j">Ap fèt</em>' : t.estati==='pa_ka_fet' ? '<em class="r">Pa t ka fèt</em>' : f&&!kaz ? '<em class="v">Reyalize</em>' : t.estati==='anile' ? 'Anile' : ''].filter(Boolean).join(' · ');
   return `<li class="li ${f?'fini':''}">${kaz ? `<button class="k" role="checkbox" aria-checked="${f}" aria-label="Reyalize: ${e(t.tit)}" data-koche="${t.id}"><i></i></button>` : ''}
@@ -203,25 +205,36 @@ function fenet(html, voye) {
 const FEMEN = '<button value="femen" formnovalidate>Fèmen</button>';
 const opsDep = (ch, tout) => deps.filter(d=>d.aktif||d.id===ch).map(d=>`<option value="${d.id}" ${d.id===ch?'selected':''}>${e(d.non)}</option>`).join('');
 
-function fomTravay(t) {
+function fomTravay(t, remete) {
   const r = mwen.wol==='responsab';
-  fenet(`<h2>${t?'Modifye travay la':'Nouvo travay'}</h2>
+  fenet(`<h2>${remete?'Remete travay la nan lis la':t?'Modifye travay la':'Nouvo travay'}</h2>
     <label>Kisa ki dwe fèt?<input name="tit" required minlength="2" maxlength="160" value="${e(t?.tit)}"></label>
     <label>Detay <small>(sa ajan an bezwen konnen)</small><textarea name="detay" maxlength="4000">${e(t?.detay)}</textarea></label>
     ${r?'':`<label>Depatman<select name="depatman_id" required><option value="">Chwazi</option>${opsDep(t?.depatman_id ?? mwen.depatman_id)}</select></label>`}
     <div class="de"><label>Priyorite<select name="priyorite">${[1,2,3,4].map(p=>`<option value="${p}" ${p===(t?.priyorite??3)?'selected':''}>${PRI[p]}</option>`).join('')}</select></label>
-    <label>Pou ki jou?<input type="date" name="dat_pou" required ${t?'':`min="${jodi()}"`} value="${t?.dat_pou??jodi()}"></label>
-    <label>Lè limit <small>(si genyen)</small><input type="time" name="le_limit" value="${e(t?.le_limit?.slice(0,5))}"></label>
-    <label>Kote <small>(si genyen)</small><input name="kote" maxlength="200" value="${e(t?.kote)}"></label></div>
+    <label>Pou ki jou?<input type="date" name="dat_pou" required ${t&&!remete?'':`min="${jodi()}"`} value="${remete&&t.dat_pou<jodi()?jodi():t?.dat_pou??jodi()}"></label></div>
+    <div class="okipe" id="okipe" aria-live="polite"></div>
+    <div class="de"><label>Kòmanse a<input type="time" name="le_komanse" required value="${e(t?.le_komanse?.slice(0,5))}"></label>
+    <label>Fini a<input type="time" name="le_limit" required value="${e(t?.le_limit?.slice(0,5))}"></label></div>
+    <label>Kote <small>(si genyen)</small><input name="kote" maxlength="200" value="${e(t?.kote)}"></label>
     <div class="ak"><button class="p">${t?'Anrejistre':'Voye travay la'}</button>${FEMEN}</div>`,
-  async d => { d.le_limit ||= null; d.priyorite = +d.priyorite; d.depatman_id = r ? mwen.depatman_id : +d.depatman_id;
+  async d => { if (d.le_limit<=d.le_komanse) throw new Ere('Lè fini an dwe vini apre lè kòmanse a.');
+    if (remete) d.estati = 'pou_fe'; d.priyorite = +d.priyorite; d.depatman_id = r ? mwen.depatman_id : +d.depatman_id;
     if (t) await chanje('lis?id=eq.'+t.id, d); else await tab('lis','POST',d);
     di(t?'Travay la modifye.':`Travay la nan lis ajan an pou ${datK(d.dat_pou).toLowerCase()}.`); });
+  const jou = dlg.querySelector('[name=dat_pou]'); jou.onchange = () => montreOkipe(jou, t?.id); montreOkipe(jou, t?.id);
+}
+async function montreOkipe(jou, sof) {
+  const b = dlg.querySelector('#okipe'), d = jou.value; if (!d) return b.textContent = '';
+  b.textContent = 'Ap tcheke disponiblite ajan an…';
+  try { const l = await api('/rest/v1/rpc/travay_le_okipe','POST',{p_dat:d,p_sof:sof??null}); if (jou.value!==d) return;
+    b.innerHTML = l.length ? `<b>Ajan an pa disponib:</b><ul>${l.map(o=>`<li>${tranch(o.komanse,o.fini)}</li>`).join('')}</ul>` : 'Ajan an disponib tout jounen an.'; }
+  catch (x) { if (jou.value===d) b.textContent = 'Nou pa ka montre disponiblite a kounye a.'; }
 }
 function detay(t) {
   const ajan = mwen.wol==='ajan', admin = mwen.wol==='admin', o = louvri(t), pam = t.kreye_pa===mwen.id;
   const modif = o && (!ajan || pam), relouvri = !o && (ajan ? t.estati!=='anile'||pam : admin || t.estati!=='fini');
-  fenet(`<h2>${e(t.tit)}</h2><p><b>${PRI[t.priyorite]}</b> · ${e(dep(t.depatman_id))} · ${EST[t.estati]}<br>Pou ${e(datK(t.dat_pou).toLowerCase())}${t.le_limit?', anvan '+le12(t.le_limit):''}${t.kote?'<br>Kote: '+e(t.kote):''}<br>Mande pa ${e(kiyes(t.kreye_pa))}${t.fini_a?`<br>${EST[t.estati]} ${e(datK(datHT(new Date(t.fini_a))).toLowerCase())} a ${leHT(t.fini_a)}`:''}</p>
+  fenet(`<h2>${e(t.tit)}</h2><p><b>${PRI[t.priyorite]}</b> · ${e(dep(t.depatman_id))} · ${EST[t.estati]}<br>Pou ${e(datK(t.dat_pou).toLowerCase())}${t.le_komanse?', '+tranch(t.le_komanse,t.le_limit):t.le_limit?', anvan '+le12(t.le_limit):''}${t.kote?'<br>Kote: '+e(t.kote):''}<br>Mande pa ${e(kiyes(t.kreye_pa))}${t.fini_a?`<br>${EST[t.estati]} ${e(datK(datHT(new Date(t.fini_a))).toLowerCase())} a ${leHT(t.fini_a)}`:''}</p>
     ${t.detay?`<p class="pre">${e(t.detay)}</p>`:''}
     ${ajan&&t.estati!=='anile' ? `<label>Nòt oswa rezilta <small>(obligatwa si travay la pa ka fèt)</small><textarea name="rezilta" maxlength="2000">${e(t.rezilta)}</textarea></label>` : t.rezilta?`<p class="pre"><b>Nòt ajan an:</b> ${e(t.rezilta)}</p>`:''}
     <div class="ak">${ajan&&o ? `<button class="p" value="fini">Reyalize</button>${t.estati==='pou_fe'?'<button value="an_kou">M ap fè l kounye a</button>':''}<button value="pa_ka_fet">Pa ka fèt</button>` : ''}
@@ -230,10 +243,11 @@ function detay(t) {
     ${relouvri?'<button value="pou_fe">Remete l nan lis la</button>':''}${FEMEN}</div>`,
   async (d,v) => {
     if (v==='modifye') { fomTravay(t); return true; }
+    if (v==='pou_fe' && !ajan) { fomTravay(t, true); return true; }
     if (v==='anile' && !confirm('Anile travay sa a?')) return true;
     const k = ajan && 'rezilta' in d ? {rezilta:d.rezilta.trim()} : {};
     if (v && v!=='not') k.estati = v;
-    if (v==='pou_fe' && t.dat_pou<jodi() && (!ajan||pam)) k.dat_pou = jodi();
+    if (v==='pou_fe' && t.dat_pou<jodi() && pam && !t.le_komanse) k.dat_pou = jodi();
     if (Object.keys(k).length) await chanje('lis?id=eq.'+t.id, k);
   });
 }
