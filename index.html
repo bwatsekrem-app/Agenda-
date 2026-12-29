@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ht"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ajanda Travay</title>
+<meta name="theme-color" content="#003d5c">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071a25);--ink:light-dark(#0b2230,#e8f1f5);--sou:light-dark(#4f6573,#9db3c0);
+--liy:light-dark(#d5dee3,#1f3a49);--kat:light-dark(#fff,#0e2734);--ble:#003d5c;--aks:light-dark(#003d5c,#8fd0ee);--vèt:#6bbf59;--vètf:light-dark(#2c7a1c,#8fdc7d);
+--wouj:light-dark(#b3261e,#ff9a8f);--woujf:light-dark(#fdeceb,#43191a);--jòn:light-dark(#8a5200,#ffc26b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--liy);background:var(--kat);padding:8px 16px}
+button.p{background:var(--vèt);border-color:var(--vèt);color:#06210a;font-weight:650}
+button.t{border:0;background:none;color:var(--aks);padding:8px;text-decoration:underline;text-underline-offset:3px}
+button.d{color:var(--wouj)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--vèt);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid light-dark(#8fa1ac,#4a6777);border-radius:8px;background:var(--bg)}
+textarea{min-height:84px;resize:vertical}
+label{display:block;margin:0 0 14px;font-weight:600;font-size:15px}label>*{margin-top:4px;font-weight:400;font-size:16px}
+label small{font-weight:400;font-size:14px;color:var(--sou)}
+header{background:var(--ble);color:#fff;padding:max(16px,env(safe-area-inset-top)) 16px 0}
+.w{max-width:820px;margin:auto}
+.tet{display:flex;justify-content:space-between;align-items:center;gap:12px}.tet button{background:none;border-color:#ffffff55;color:#fff}
+h1{font-size:30px;line-height:1.1;margin:14px 0 4px}header p{margin:0;color:#cfe2ec}
+.ba{height:10px;border-radius:5px;background:#ffffff2e;margin:14px 0 4px;overflow:hidden}.ba i{display:block;height:100%;background:var(--vèt)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px}
+nav button{border:0;border-radius:8px 8px 0 0;background:none;color:#cfe2ec;white-space:nowrap;padding:10px 14px}
+nav button[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:650}
+main{padding:20px 16px 110px}
+h2{font-size:18px;margin:26px 0 4px;display:flex;gap:8px;align-items:baseline}h2:first-child{margin-top:0}h2 span{font-weight:400;color:var(--sou);font-size:15px}
+h2.p1{color:var(--wouj)}h2.p2{color:var(--jòn)}
+ul{list-style:none;margin:0;padding:0}
+.li{display:flex;gap:4px;align-items:flex-start;border-top:1px solid var(--liy);padding:6px 0}
+.li .k{flex:none;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.k i{width:26px;height:26px;border:2px solid var(--sou);border-radius:7px;display:grid;place-items:center}
+.k[aria-checked=true] i{background:var(--vèt);border-color:var(--vèt)}.k[aria-checked=true] i::after{content:"";width:6px;height:12px;border:solid #06210a;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.li .o{flex:1;text-align:start;border:0;background:none;padding:9px 6px;border-radius:8px}
+.o b{display:block;font-weight:600;overflow-wrap:anywhere}.o span{display:block;font-size:14px;color:var(--sou);overflow-wrap:anywhere}
+.fini b{text-decoration:line-through;color:var(--sou);font-weight:400}
+em{font-style:normal;font-weight:650}.r{color:var(--wouj)}.j{color:var(--jòn)}.v{color:var(--vètf)}
+.vid{border:1px dashed var(--liy);border-radius:10px;padding:28px 18px;text-align:center;color:var(--sou)}
+.chif{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:22px}.chif div{font-size:14px;color:var(--sou)}.chif b{display:block;font-size:30px;line-height:1.1;color:var(--ink)}
+.rapò{border-top:1px solid var(--liy);padding:14px 0}.rapò h3{margin:12px 0 2px;font-size:15px}.rapò p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;min-height:44px;padding:8px 0}
+.gwo{position:fixed;right:max(16px,calc(50vw - 394px));bottom:max(18px,env(safe-area-inset-bottom));box-shadow:0 4px 14px #0004;padding:12px 20px}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(540px,calc(100vw - 20px));max-height:92dvh;overflow:auto;padding:20px}
+dialog::backdrop{background:#00151fa6}dialog h2{font-size:22px;margin:0 0 14px;overflow-wrap:anywhere}
+.de{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.ak{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ak .p{flex:1}
+.er{background:var(--woujf);color:var(--wouj);padding:10px 12px;border-radius:8px;margin:0 0 12px}.er:empty{display:none}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#mesaj{position:fixed;left:50%;translate:-50% 0;bottom:84px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;max-width:90vw}#mesaj:empty{display:none}
+.lg{max-width:380px;margin:0 auto;padding:12vh 16px}.lg h1{color:var(--aks);margin-bottom:22px}
+code{font-size:20px;user-select:all;overflow-wrap:anywhere}
+</style></head><body>
+<div id="app"></div><dialog id="dlg"></dialog><div id="mesaj" role="status"></div>
+<script>
+// ---------- KONFIGIRASYON (kle piblik la fèt pou l parèt : se règ RLS yo ki pwoteje done yo) ----------
+const URL_SB = 'https://awvgtsxfbgwakkvtvuwk.supabase.co', KLE = 'sb_publishable_0d6_Vp5S1ksfEfk_qfndFw_krFf6SJv';
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRI = {1:'Ijan',2:'Wo',3:'Nòmal',4:'Ba'};
+const EST = {pou_fe:'Pou fèt',an_kou:'Ap fèt',fini:'Reyalize',pa_ka_fet:'Pa t ka fèt',anile:'Anile'};
+const WOL = {admin:'Administratè',responsab:'Responsab depatman',ajan:'Ajan administratif ak lojistik'};
+const JOU = ['Dimanch','Lendi','Madi','Mèkredi','Jedi','Vandredi','Samdi'];
+const MWA = ['janvye','fevriye','mas','avril','me','jen','jiyè','out','septanm','oktòb','novanm','desanm'];
+const TZ = 'America/Port-au-Prince';
+const datHT = d => new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const jodi = () => datHT(new Date());
+const plis = (d,n) => { const x = new Date(d+'T12:00:00Z'); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10); };
+const datL = d => { const x = new Date(d+'T12:00:00Z'); return `${JOU[x.getUTCDay()]} ${x.getUTCDate()} ${MWA[x.getUTCMonth()]}`; };
+const datK = d => d===jodi() ? 'Jodi a' : d===plis(jodi(),1) ? 'Demen' : d===plis(jodi(),-1) ? 'Yè' : datL(d);
+const le12 = t => { let [h,m] = t.split(':'); h=+h; return `${h%12||12}:${m} ${h<12?'am':'pm'}`; };
+const leHT = ts => le12(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ts)));
+const louvri = t => t.estati==='pou_fe'||t.estati==='an_kou';
+
+// ---------- Sèvè ----------
+const KLE_S = 'ajanda_sesyon';
+let S = null; try { S = JSON.parse(localStorage.getItem(KLE_S)); } catch {}
+const sere = s => { S = s; s ? localStorage.setItem(KLE_S, JSON.stringify(s)) : localStorage.removeItem(KLE_S); };
+class Ere extends Error {}
+const rele = async (chemen, opt={}) => {
+  try { return await fetch(URL_SB+chemen, opt); } catch { throw new Ere('Pa gen koneksyon. Verifye entènèt ou epi eseye ankò.'); }
+};
+const sesyon = d => sere({a:d.access_token, r:d.refresh_token, x:Date.now()+d.expires_in*1000, u:d.user});
+let ap = null;
+const rafrechi = () => ap ??= (async () => {
+  const r = await rele('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KLE,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:S.r})});
+  if (r.ok) sesyon(await r.json());
+  else if (r.status < 500 && r.status !== 429) { sere(null); location.reload(); throw new Ere('Konekte ankò.'); }
+  else throw new Ere('Sèvè a pa reponn. Eseye ankò.');
+})().finally(() => ap = null);
+async function api(chemen, metod='GET', kò, plisTet={}) {
+  if (Date.now() > S.x - 60000) await rafrechi();
+  const r = await rele(chemen,{method:metod,headers:{apikey:KLE,Authorization:'Bearer '+S.a,...(kò?{'Content-Type':'application/json'}:{}),...plisTet},body:kò&&JSON.stringify(kò)});
+  const d = await r.json().catch(() => null);
+  if (!r.ok) throw new Ere(d?.code==='23505' ? 'Sa egziste deja.' : d?.message || d?.msg || 'Sa pa mache. Eseye ankò.');
+  return d;
+}
+const tab = (q, m, k) => api('/rest/v1/travay_'+q, m, k, m && m!=='GET' ? {Prefer:'return=representation'} : {});
+async function chanje(q, k) { const r = await tab(q,'PATCH',k); if (!r.length) throw new Ere('Ou pa gen dwa chanje sa.'); return r[0]; }
+
+// ---------- Done ----------
+let mwen, deps=[], manm=[], lis=[], rapo=[], paj='', filt='louvri', dènye='';
+const dep = id => deps.find(d=>d.id===id)?.non ?? '';
+const kiyes = id => manm.find(m=>m.id===id)?.non ?? '';
+async function chaje() {
+  const depi = plis(jodi(),-30);
+  [deps, manm] = await Promise.all([tab('depatman?order=non'), tab('manm?order=non')]);
+  mwen = manm.find(m => m.user_id===S.u.id && m.aktif);
+  if (!mwen) return;
+  [lis, rapo] = await Promise.all([
+    tab(`lis?or=(estati.in.(pou_fe,an_kou),dat_pou.gte.${depi},fini_a.gte.${depi})&order=priyorite,le_limit.nullslast,id&limit=1000`),
+    mwen.wol==='responsab' ? [] : tab('rapo?order=dat.desc,id.desc&limit=60')]);
+}
+async function aktyalize(silans) {
+  try { await chaje(); const f = JSON.stringify([jodi(),deps,manm,lis,rapo]); if (f!==dènye || !silans) { dènye=f; desine(); } }
+  catch (x) { if (!silans) di(x.message); }
+}
+let tm; const di = m => { $('#mesaj').textContent = m; clearTimeout(tm); tm = setTimeout(()=>$('#mesaj').textContent='',4500); };
+
+// ---------- Lis ----------
+const jouJodi = () => lis.filter(t => louvri(t) ? t.dat_pou<=jodi() : t.estati!=='anile' && t.fini_a && datHT(new Date(t.fini_a))===jodi());
+function liy(t, kaz) {
+  const reta = louvri(t) && t.dat_pou<jodi(), f = t.estati==='fini';
+  const lèPase = louvri(t) && t.dat_pou===jodi() && t.le_limit && t.le_limit.slice(0,5) < new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+  const enf = [e(dep(t.depatman_id)),
+    reta ? `<em class="r">An reta depi ${e(datK(t.dat_pou).toLowerCase())}</em>` : kaz ? '' : e(datK(t.dat_pou)),
+    t.le_limit && (lèPase ? `<em class="r">Te dwe fini ${le12(t.le_limit)}</em>` : 'anvan '+le12(t.le_limit)),
+    t.kote && e(t.kote), !kaz && PRI[t.priyorite],
+    t.estati==='an_kou' ? '<em class="j">Ap fèt</em>' : t.estati==='pa_ka_fet' ? '<em class="r">Pa t ka fèt</em>' : f&&!kaz ? '<em class="v">Reyalize</em>' : t.estati==='anile' ? 'Anile' : ''].filter(Boolean).join(' · ');
+  return `<li class="li ${f?'fini':''}">${kaz ? `<button class="k" role="checkbox" aria-checked="${f}" aria-label="Reyalize: ${e(t.tit)}" data-koche="${t.id}"><i></i></button>` : ''}
+    <button class="o" data-louvri="${t.id}"><b>${e(t.tit)}</b><span>${enf}</span>${t.rezilta ? `<span>Nòt: ${e(t.rezilta)}</span>` : ''}</button></li>`;
+}
+const gwoup = (tit, l, kaz, kl='') => l.length ? `<h2 class="${kl}">${tit} <span>${l.length}</span></h2><ul>${l.map(t=>liy(t,kaz)).join('')}</ul>` : '';
+const vid = m => `<div class="vid">${m}</div>`;
+
+const PAJ = {
+  jodi() {
+    const j = jouJodi(), o = j.filter(louvri), kaz = mwen.wol==='ajan';
+    const r = kaz && rapo.find(r=>r.dat===jodi());
+    return (o.length ? [1,2,3,4].map(p => gwoup(p===1?'Ijan':'Priyorite '+PRI[p].toLowerCase(), o.filter(t=>t.priyorite===p), kaz, 'p'+p)).join('')
+        : vid(j.length ? 'Tout travay jodi a trete.' : 'Pa gen travay pou jodi a. Sa depatman yo voye ap parèt la a poukont yo.'))
+      + gwoup('Trete jodi a', j.filter(t=>!louvri(t)), kaz)
+      + (kaz ? `<h2>Rapò jounen an</h2><p>${r ? `Voye a ${leHT(r.voye_a)}. Si w fè lòt travay apre sa, mete l ajou.` : 'Lè w fini, voye rapò a. Lis travay yo ap ladan l otomatikman.'}</p><button class="${r?'':'p'}" data-a="rapo">${r?'Mete rapò a ajou':'Voye rapò jounen an'}</button>` : '');
+  },
+  vini() {
+    const l = lis.filter(t=>louvri(t)&&t.dat_pou>jodi()).sort((a,b)=>a.dat_pou.localeCompare(b.dat_pou)||a.priyorite-b.priyorite);
+    return [...new Set(l.map(t=>t.dat_pou))].map(d=>gwoup(d===plis(jodi(),1)?'Demen':datL(d), l.filter(t=>t.dat_pou===d))).join('') || vid('Pa gen travay ki pwograme pou jou k ap vini yo.');
+  },
+  travay() {
+    const F = {louvri:['Poko fini',louvri], fini:['Reyalize',t=>t.estati==='fini'], lot:['Pa t ka fèt / Anile',t=>['pa_ka_fet','anile'].includes(t.estati)]};
+    const l = lis.filter(F[filt][1]);
+    l.sort((a,b)=> filt==='louvri' ? a.dat_pou.localeCompare(b.dat_pou)||a.priyorite-b.priyorite : (b.fini_a??b.kreye_a).localeCompare(a.fini_a??a.kreye_a));
+    return `<label>Montre <select id="filt">${Object.keys(F).map(k=>`<option value="${k}" ${k===filt?'selected':''}>${F[k][0]} (${lis.filter(F[k][1]).length})</option>`).join('')}</select></label>`
+      + (l.length ? `<ul>${l.map(t=>liy(t)).join('')}</ul>` : vid(filt==='louvri' ? 'Pa gen travay k ap tann. Peze « Nouvo travay » pou w voye youn bay ajan an.' : 'Pa gen anyen la a pou 30 dènye jou yo.'));
+  },
+  rapo() {
+    return rapo.map((r,i) => {
+      const n = s => r.travay.filter(t=>s.includes(t.estati));
+      const b = (tit,l) => l.length ? `<h3>${tit} (${l.length})</h3><ul>${l.map(t=>`<li>${e(t.tit)} <small>(${e(t.depatman)}, ${PRI[t.priyorite].toLowerCase()})${t.rezilta?': '+e(t.rezilta):''}</small></li>`).join('')}</ul>` : '';
+      const p = (tit,x) => x ? `<h3>${tit}</h3><p>${e(x)}</p>` : '';
+      return `<details class="rapò" ${i?'':'open'}><summary><b>${datL(r.dat)}</b> · ${e(kiyes(r.ajan_id))}, voye a ${leHT(r.voye_a)}<br>${n(['fini']).length} reyalize, ${n(['pa_ka_fet']).length} pa t ka fèt, ${n(['pou_fe','an_kou']).length} rete</summary>
+        ${p('Rezime',r.rezime)}${p('Pwoblèm',r.pwoblem)}${p('Pou demen',r.pou_demen)}${b('Reyalize',n(['fini']))}${b('Pa t ka fèt',n(['pa_ka_fet']))}${b('Rete pou fèt',n(['pou_fe','an_kou']))}</details>`;
+    }).join('') || vid('Poko gen rapò.');
+  },
+  ekip() {
+    return `<h2>Moun ki gen aksè <span>${manm.filter(m=>m.aktif).length}</span></h2><ul>${manm.map(m=>`<li class="li"><button class="o" data-manm="${m.id}"><b>${e(m.non)}</b><span>${WOL[m.wol]}${m.depatman_id?' · '+e(dep(m.depatman_id)):''}${m.aktif?'':' · <em class="r">Aksè fèmen</em>'}</span><span>${e(m.imel)}</span></button></li>`).join('')}</ul>
+      <div class="ak"><button class="p" data-a="moun">Bay yon moun aksè</button></div>
+      <h2>Depatman</h2><ul>${deps.map(d=>`<li class="li"><button class="o" data-dep="${d.id}"><b>${e(d.non)}</b>${d.aktif?'':'<span>Pa aktif</span>'}</button></li>`).join('')}</ul>
+      <div class="ak"><button data-dep="0">Ajoute yon depatman</button></div>`;
+  }
+};
+const MENI = {ajan:{jodi:'Jodi a',vini:'K ap vini',travay:'Tout travay',rapo:'Rapò'},responsab:{travay:'Travay depatman an'},admin:{jodi:'Jodi a',travay:'Tout travay',rapo:'Rapò',ekip:'Ekip'}};
+
+function desine() {
+  if (!mwen) { $('#app').innerHTML = `<div class="lg"><h1>Ajanda Travay</h1><p>Kont <b>${e(S.u.email)}</b> pa gen aksè nan aplikasyon sa a. Mande administratè a ajoute w nan ekip la.</p><button data-a="soti">Dekonekte</button></div>`; return; }
+  const m = MENI[mwen.wol]; if (!m[paj]) paj = Object.keys(m)[0];
+  const j = jouJodi(), f = j.filter(t=>!louvri(t)).length;
+  $('#app').innerHTML = `<header><div class="w"><div class="tet"><span>Bwat Sekrèm · Ajanda Travay</span><button data-a="kont">Kont mwen</button></div>
+    <h1>${mwen.wol==='responsab' ? e(dep(mwen.depatman_id)) : datL(jodi())}</h1><p>Bonjou ${e(mwen.non)}.${j.length ? ` ${f} sou ${j.length} travay trete jodi a.` : ' Pa gen travay pou jodi a.'}</p>
+    ${j.length?`<div class="ba"><i style="width:${f/j.length*100}%"></i></div>`:''}
+    <nav>${Object.keys(m).map(k=>`<button data-paj="${k}" ${k===paj?'aria-current="page"':''}>${m[k]}</button>`).join('')}</nav></div></header>
+    <main class="w">${PAJ[paj]()}</main>${paj==='rapo'||paj==='ekip'?'':'<button class="p gwo" data-a="nouvo">Nouvo travay</button>'}`;
+}
+
+// ---------- Fenèt ----------
+const dlg = $('#dlg');
+function fenet(html, voye) {
+  dlg.innerHTML = `<form method="dialog"><div class="er" role="alert"></div>${html}</form>`;
+  const f = dlg.firstChild;
+  f.onsubmit = async ev => { ev.preventDefault(); const b = ev.submitter, er = dlg.querySelector('.er');
+    if (b?.value==='femen') return dlg.close();
+    er.textContent = ''; f.querySelectorAll('button').forEach(x=>x.disabled=true);
+    try { const rete = await voye?.(Object.fromEntries(new FormData(f)), b?.value); if (!rete) dlg.close(); await aktyalize(); }
+    catch (x) { er.textContent = x.message; er.scrollIntoView({block:'nearest'}); }
+    finally { f.querySelectorAll('button').forEach(x=>x.disabled=false); } };
+  if (!dlg.open) dlg.showModal();
+}
+const FEMEN = '<button value="femen" formnovalidate>Fèmen</button>';
+const opsDep = (ch, tout) => deps.filter(d=>d.aktif||d.id===ch).map(d=>`<option value="${d.id}" ${d.id===ch?'selected':''}>${e(d.non)}</option>`).join('');
+
+function fomTravay(t) {
+  const r = mwen.wol==='responsab';
+  fenet(`<h2>${t?'Modifye travay la':'Nouvo travay'}</h2>
+    <label>Kisa ki dwe fèt?<input name="tit" required minlength="2" maxlength="160" value="${e(t?.tit)}"></label>
+    <label>Detay <small>(sa ajan an bezwen konnen)</small><textarea name="detay" maxlength="4000">${e(t?.detay)}</textarea></label>
+    ${r?'':`<label>Depatman<select name="depatman_id" required><option value="">Chwazi</option>${opsDep(t?.depatman_id ?? mwen.depatman_id)}</select></label>`}
+    <div class="de"><label>Priyorite<select name="priyorite">${[1,2,3,4].map(p=>`<option value="${p}" ${p===(t?.priyorite??3)?'selected':''}>${PRI[p]}</option>`).join('')}</select></label>
+    <label>Pou ki jou?<input type="date" name="dat_pou" required ${t?'':`min="${jodi()}"`} value="${t?.dat_pou??jodi()}"></label>
+    <label>Lè limit <small>(si genyen)</small><input type="time" name="le_limit" value="${e(t?.le_limit?.slice(0,5))}"></label>
+    <label>Kote <small>(si genyen)</small><input name="kote" maxlength="200" value="${e(t?.kote)}"></label></div>
+    <div class="ak"><button class="p">${t?'Anrejistre':'Voye travay la'}</button>${FEMEN}</div>`,
+  async d => { d.le_limit ||= null; d.priyorite = +d.priyorite; d.depatman_id = r ? mwen.depatman_id : +d.depatman_id;
+    if (t) await chanje('lis?id=eq.'+t.id, d); else await tab('lis','POST',d);
+    di(t?'Travay la modifye.':`Travay la nan lis ajan an pou ${datK(d.dat_pou).toLowerCase()}.`); });
+}
+function detay(t) {
+  const ajan = mwen.wol==='ajan', admin = mwen.wol==='admin', o = louvri(t), pam = t.kreye_pa===mwen.id;
+  const modif = o && (!ajan || pam), relouvri = !o && (ajan ? t.estati!=='anile'||pam : admin || t.estati!=='fini');
+  fenet(`<h2>${e(t.tit)}</h2><p><b>${PRI[t.priyorite]}</b> · ${e(dep(t.depatman_id))} · ${EST[t.estati]}<br>Pou ${e(datK(t.dat_pou).toLowerCase())}${t.le_limit?', anvan '+le12(t.le_limit):''}${t.kote?'<br>Kote: '+e(t.kote):''}<br>Mande pa ${e(kiyes(t.kreye_pa))}${t.fini_a?`<br>${EST[t.estati]} ${e(datK(datHT(new Date(t.fini_a))).toLowerCase())} a ${leHT(t.fini_a)}`:''}</p>
+    ${t.detay?`<p class="pre">${e(t.detay)}</p>`:''}
+    ${ajan&&t.estati!=='anile' ? `<label>Nòt oswa rezilta <small>(obligatwa si travay la pa ka fèt)</small><textarea name="rezilta" maxlength="2000">${e(t.rezilta)}</textarea></label>` : t.rezilta?`<p class="pre"><b>Nòt ajan an:</b> ${e(t.rezilta)}</p>`:''}
+    <div class="ak">${ajan&&o ? `<button class="p" value="fini">Reyalize</button>${t.estati==='pou_fe'?'<button value="an_kou">M ap fè l kounye a</button>':''}<button value="pa_ka_fet">Pa ka fèt</button>` : ''}
+    ${ajan&&t.estati!=='anile'?'<button value="not">Anrejistre nòt la</button>':''}
+    ${modif?'<button value="modifye">Modifye</button><button class="d" value="anile">Anile travay la</button>':''}
+    ${relouvri?'<button value="pou_fe">Remete l nan lis la</button>':''}${FEMEN}</div>`,
+  async (d,v) => {
+    if (v==='modifye') { fomTravay(t); return true; }
+    if (v==='anile' && !confirm('Anile travay sa a?')) return true;
+    const k = ajan && 'rezilta' in d ? {rezilta:d.rezilta.trim()} : {};
+    if (v && v!=='not') k.estati = v;
+    if (v==='pou_fe' && t.dat_pou<jodi() && (!ajan||pam)) k.dat_pou = jodi();
+    if (Object.keys(k).length) await chanje('lis?id=eq.'+t.id, k);
+  });
+}
+function fomRapo() {
+  const r = rapo.find(r=>r.dat===jodi()), j = jouJodi(), n = s => j.filter(t=>s.includes(t.estati)).length;
+  fenet(`<h2>Rapò ${datL(jodi()).toLowerCase()}</h2><div class="chif"><div><b>${n(['fini'])}</b>reyalize</div><div><b>${n(['pa_ka_fet'])}</b>pa t ka fèt</div><div><b>${n(['pou_fe','an_kou'])}</b>rete</div></div>
+    <label>Rezime jounen an<textarea name="rezime" required maxlength="4000">${e(r?.rezime)}</textarea></label>
+    <label>Pwoblèm ou rankontre <small>(si genyen)</small><textarea name="pwoblem" maxlength="4000">${e(r?.pwoblem)}</textarea></label>
+    <label>Sa ki pi enpòtan pou demen <small>(si genyen)</small><textarea name="pou_demen" maxlength="4000">${e(r?.pou_demen)}</textarea></label>
+    <div class="ak"><button class="p">${r?'Mete ajou':'Voye rapò a'}</button>${FEMEN}</div>`,
+  async d => { r ? await chanje('rapo?id=eq.'+r.id, d) : await tab('rapo','POST',d); di('Rapò a voye.'); });
+}
+function montreModpas(non, modpas) {
+  dlg.addEventListener('close', () => setTimeout(() => fenet(`<h2>Modpas pou ${e(non)}</h2><p>Kopye l epi voye l bay moun nan an prive. Li p ap parèt ankò. Aplikasyon an ap mande moun nan chanje l premye fwa li konekte.</p><p><code>${e(modpas)}</code></p><div class="ak">${FEMEN}</div>`)), {once:true});
+}
+function fomManm(m) {
+  fenet(`<h2>${m?e(m.non):'Bay yon moun aksè'}</h2><label>Non<input name="non" required minlength="2" maxlength="80" value="${e(m?.non)}"></label>
+    ${m?`<p>${e(m.imel)}</p>`:'<label>Imel<input type="email" name="imel" required></label>'}
+    <label>Wòl<select name="wol">${Object.keys(WOL).map(k=>`<option value="${k}" ${k===(m?.wol??'responsab')?'selected':''}>${WOL[k]}</option>`).join('')}</select></label>
+    <label>Depatman <small>(obligatwa pou yon responsab)</small><select name="depatman_id"><option value="">Okenn</option>${opsDep(m?.depatman_id)}</select></label>
+    <div class="ak"><button class="p">${m?'Anrejistre':'Bay aksè'}</button>${m&&m.id!==mwen.id?`<button value="aktif" class="${m.aktif?'d':''}">${m.aktif?'Fèmen aksè a':'Relouvri aksè a'}</button>`:''}${m?.kont_app&&m.id!==mwen.id?'<button value="modpas">Nouvo modpas</button>':''}${FEMEN}</div>`,
+  async (d,v) => {
+    if (v==='modpas') { const r = await api('/functions/v1/travay-kont','POST',{aksyon:'modpas',id:m.id}); montreModpas(m.non,r.modpas); return; }
+    if (v==='aktif') { await chanje('manm?id=eq.'+m.id,{aktif:!m.aktif}); return; }
+    d.depatman_id = +d.depatman_id || null;
+    if (d.wol==='responsab' && !d.depatman_id) throw new Ere('Chwazi depatman moun nan.');
+    if (m) return void await chanje('manm?id=eq.'+m.id,d);
+    const r = await api('/functions/v1/travay-kont','POST',d);
+    montreModpas(d.non,r.modpas);
+  });
+}
+function fomDep(d) {
+  fenet(`<h2>${d?'Modifye depatman an':'Nouvo depatman'}</h2><label>Non<input name="non" required minlength="2" maxlength="80" value="${e(d?.non)}"></label><div class="ak"><button class="p">Anrejistre</button>${d?`<button value="aktif">${d.aktif?'Dezaktive':'Aktive'}</button>`:''}${FEMEN}</div>`,
+  async (k,v) => { d ? await chanje('depatman?id=eq.'+d.id, v==='aktif'?{aktif:!d.aktif}:k) : await tab('depatman','POST',k); });
+}
+function fomModpas(oblije) {
+  fenet(`<h2>${oblije?'Chwazi pwòp modpas ou':'Kont mwen'}</h2>${oblije?'':`<p>${e(mwen.non)}<br>${e(S.u.email)}</p>`}<label>Nouvo modpas <small>(omwen 8 karaktè)</small><input type="password" name="p1" minlength="8" required autocomplete="new-password"></label>
+    <label>Ekri l ankò<input type="password" name="p2" minlength="8" required autocomplete="new-password"></label>
+    <div class="ak"><button class="p">Chanje modpas la</button>${oblije?'':'<button value="soti" formnovalidate>Dekonekte</button>'+FEMEN}</div>`,
+  async (d,v) => { if (v==='soti') return soti();
+    if (d.p1!==d.p2) throw new Ere('De modpas yo pa menm.');
+    S.u = await api('/auth/v1/user','PUT',{password:d.p1,data:{dwe_chanje:false}}); sere(S); di('Modpas la chanje.'); });
+}
+async function soti() { try { await api('/auth/v1/logout?scope=local','POST'); } catch {} sere(null); location.reload(); }
+
+// ---------- Klik ----------
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b || dlg.contains(b)) return; const d = b.dataset;
+  if (d.paj) { paj = d.paj; desine(); scrollTo(0,0); }
+  else if (d.louvri) detay(lis.find(t=>t.id==d.louvri));
+  else if (d.koche) { const t = lis.find(t=>t.id==d.koche); b.disabled = true;
+    try { await chanje('lis?id=eq.'+t.id,{estati:louvri(t)?'fini':'pou_fe'}); } catch (x) { di(x.message); } await aktyalize(); }
+  else if (d.manm) fomManm(manm.find(m=>m.id==d.manm));
+  else if (d.dep) fomDep(deps.find(x=>x.id==d.dep));
+  else if (d.a) ({nouvo:()=>fomTravay(),rapo:fomRapo,moun:()=>fomManm(),kont:()=>fomModpas(),soti})[d.a]();
+});
+document.addEventListener('change', ev => { if (ev.target.id==='filt') { filt = ev.target.value; desine(); } });
+dlg.addEventListener('cancel', ev => { if (S?.u?.user_metadata?.dwe_chanje) ev.preventDefault(); });
+
+function koneksyon() {
+  $('#app').innerHTML = `<form class="lg"><h1>Ajanda Travay</h1><div class="er" role="alert"></div><label>Imel<input type="email" name="email" required autocomplete="username"></label>
+    <label>Modpas<input type="password" name="password" required autocomplete="current-password"></label><button class="p" style="width:100%">Konekte</button></form>`;
+  const f = $('.lg'); f.onsubmit = async ev => { ev.preventDefault(); const b = f.querySelector('button'); b.disabled = true;
+    try { const r = await rele('/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KLE,'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+      if (!r.ok) throw new Ere(r.status===429?'Twòp esè. Tann kèk minit.':r.status<500?'Imel oswa modpas la pa bon.':'Sèvè a pa reponn. Eseye ankò.');
+      sesyon(await r.json()); await demare(); }
+    catch (x) { f.querySelector('.er').textContent = x.message; b.disabled = false; } };
+}
+async function demare() {
+  await chaje(); desine();
+  if (mwen && S.u.user_metadata?.dwe_chanje) fomModpas(true);
+}
+const rale = () => { if (S && mwen && !document.hidden && !dlg.open) aktyalize(true); };
+setInterval(rale, 30000); document.addEventListener('visibilitychange', rale);
+if (!S) koneksyon();
+else { $('#app').innerHTML = '<div class="lg">Ap chaje…</div>';
+  demare().catch(x => { if (S) $('#app').innerHTML = `<div class="lg"><p>${e(x.message)}</p><button onclick="location.reload()">Eseye ankò</button></div>`; }); }
+}
+</script></body></html>
